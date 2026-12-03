@@ -8,8 +8,7 @@ description: |
     File Transfer Protocol (FTP), and other popular network protocols.
 
 base: bare
-# TODO: Update once 26.10 is stabilized
-build-base: devel
+build-base: ubuntu@26.10
 run-user: _daemon_
 
 platforms:
@@ -28,26 +27,14 @@ parts:
   squid:
     plugin: nil
 
-    # TODO: Uncomment once 26.10 is stabilized
-    # stage-packages:
-    #   - base-files_base
-    #   - base-files_chisel
-    #   - base-files_release-info
-    #   - squid_standard
-    #   - tzdata_zoneinfo
-    #   - libc-bin_nsswitch
-    #   - libpam-modules_libs # For pam authentication capabilities
-
-    # TODO: Remove once 26.10 is stabilized
-    override-build: |
-      craftctl default
-      chisel cut --release ubuntu-26.10 --root ${CRAFT_PART_INSTALL} \
-        base-files_base \
-        base-files_release-info \
-        squid_standard \
-        tzdata_zoneinfo \
-        libc-bin_nsswitch \
-        libpam-modules_libs
+    stage-packages:
+      - base-files_base
+      - base-files_chisel
+      - base-files_release-info
+      - squid_standard
+      - tzdata_zoneinfo
+      - libc-bin_nsswitch
+      - libpam-modules_libs # For pam authentication capabilities
 
     override-prime: |
         craftctl default
@@ -73,17 +60,9 @@ parts:
     source: .
     source-type: local
 
-    # TODO: Uncomment once 26.10 is stabilized
-    # stage-packages:
-    #   - dash_bins
-    #   - coreutils_tail
-
-    # TODO: Remove once 26.10 is stabilized
-    override-build: |
-      craftctl default
-      chisel cut --release ubuntu-26.10 --root ${CRAFT_PART_INSTALL} \
-        dash_bins \
-        coreutils_tail
+    stage-packages:
+      - dash_bins
+      - coreutils_tail
 
     organize:
       'entrypoint.sh': usr/local/bin/entrypoint.sh
